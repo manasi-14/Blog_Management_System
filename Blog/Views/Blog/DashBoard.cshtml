@@ -1,0 +1,55 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Blog.Models.AddBlogs>
+@{
+    <div class="row">
+
+        <div class="col-sm-12">
+    <div style=" margin-bottom:15px; box-sizing:100px; color:green;">
+                <a href="/Blog/AddBlogs"style="width:150px; height:100px; color:forestgreen;" >   <button action="submit">Add Blog</button></a>
+    </div>
+    </div>
+    <div class="row">
+    </div>
+    @foreach (var blogs in Model)
+    {
+        <div class="col-md-3">
+       <div class="card-group">
+
+            <div class="card">
+       
+                <div class="card-body">
+                    <h5 class="card-title">@blogs.Title</h5>
+                    <p class="card-text">@blogs.Description</p>
+                </div>
+                <div>
+                            <button type="submit" w-100">
+                                <a class="btn btn-primary" href="/Blog/BlogEdit?id=@blogs.Id">Edit</a>
+                            </button>
+                            <button type="submit" w-100">
+                                <a class="btn btn-danger" href="/Blog/BlogDel?id=@blogs.Id">Delete</a>
+                            </button>
+                    
+                </div>
+                <div class="card-footer">
+                    <small class="text-body-secondary">Last updated 3 mins ago</small>
+                </div>
+            </div>
+    </div>
+        </div>
+
+    }
+    </div>
+}
+
+    @if (ViewBag.Message != "" && ViewBag.Message != null)
+    {
+    <script>
+        alert('@ViewBag.Message');
+     </script>
+    }
+    
+</script>
